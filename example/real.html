@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>captcha-kit — اتصال به API واقعی</title>
+    <style>
+      body {
+        max-width: 640px;
+        margin-inline: auto;
+        padding: 2.5rem 1.25rem;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+        background: #f9fafb;
+        color: #111827;
+      }
+      h1 { font-size: 1.2rem; }
+      code { font-family: ui-monospace, Consolas, monospace; }
+      .demo { margin-block: 1.5rem; }
+      .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 1rem; }
+      .bar input {
+        flex: 1 1 14rem;
+        min-width: 0;
+        padding: 8px 10px;
+        font: inherit;
+        background: #fff;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+      }
+      .bar button {
+        padding: 8px 14px;
+        font: inherit;
+        font-weight: 600;
+        color: #fff;
+        background: #2563eb;
+        border: 0;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      pre {
+        max-height: 14rem;
+        overflow: auto;
+        padding: 1rem;
+        direction: ltr;
+        text-align: left;
+        font-size: 0.8rem;
+        color: #e5e7eb;
+        background: #111827;
+        border-radius: 10px;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>اتصال ویجت به API واقعی</h1>
+    <p>
+      کلید API تنانت را اینجا بگذار (فقط برای دموی محلی؛ در تب فعلی در
+      <code>sessionStorage</code> می‌ماند و در محصول واقعی باید از پروکسی سمت سرور بیاید).
+    </p>
+
+    <div class="bar">
+      <input id="key" type="password" placeholder="ck_…  (X-CaptchaKit-Api-Key)" />
+      <button id="connect" type="button">اتصال</button>
+    </div>
+
+    <div class="demo"><captcha-kit id="math" type="math" lang="fa"></captcha-kit></div>
+    <div class="demo"><captcha-kit id="text" type="text" lang="fa"></captcha-kit></div>
+
+    <pre id="log">آماده‌ی اتصال…</pre>
+
+    <script type="module">
+      import { createHttpTransport } from '../dist/index.js'
+
+      const baseUrl = 'http://apicaptchakit.runasp.net'
+      const output = document.getElementById('log')
+      const keyInput = document.getElementById('key')
+      const log = (label, detail) => {
+        output.textContent = `${label} ${JSON.stringify(detail ?? {}, null, 0)}\n${output.textContent}`.slice(0, 4000)
+      }
+
+      const widgets = [document.getElementById('math'), document.getElementById('text')]
+      for (const element of widgets) {
+        element.addEventListener('captcha-solved', (event) => log('captcha-solved', event.detail))
+        element.addEventListener('captcha-error', (event) => log('captcha-error', event.detail))
+      }
+
+      const connect = () => {
+        const apiKey = keyInput.value.trim()
+        if (!apiKey) {
+          log('error', { message: 'کلید API را وارد کن' })
+          return
+        }
+        sessionStorage.setItem('ck-demo-key', apiKey)
+        const transport = createHttpTransport({ baseUrl, apiKey })
+        for (const element of widgets) {
+          element.reset()
+          element.transport = transport // fields پیش‌فرض از پاسخ واقعی API می‌آید
+        }
+        log('connected', { baseUrl })
+      }
+
+      document.getElementById('connect').addEventListener('click', connect)
+      keyInput.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') connect()
+      })
+
+      const saved = sessionStorage.getItem('ck-demo-key')
+      if (saved) {
+        keyInput.value = saved
+        connect()
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>captcha-kit — نمونه</title>
+    <style>
+      body {
+        max-width: 640px;
+        margin-inline: auto;
+        padding: 2.5rem 1.25rem;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+        background: #f9fafb;
+        color: #111827;
+      }
+      h1 { font-size: 1.2rem; }
+      code { font-family: ui-monospace, Consolas, monospace; }
+      .demo { margin-block: 1.5rem; }
+      pre {
+        max-height: 14rem;
+        overflow: auto;
+        padding: 1rem;
+        direction: ltr;
+        text-align: left;
+        font-size: 0.8rem;
+        color: #e5e7eb;
+        background: #111827;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>نمونه‌ی <code>&lt;captcha-kit&gt;</code></h1>
+    <p>ترنسپورت این صفحه ساختگی است تا رفتار Widget بدون سرور دیده شود.</p>
+
+    <div class="demo"><captcha-kit id="math" type="math" lang="fa"></captcha-kit></div>
+    <div class="demo"><captcha-kit id="image" type="image" lang="fa" theme="dark"></captcha-kit></div>
+
+    <pre id="log">رویدادها اینجا نمایش داده می‌شوند…</pre>
+
+    <script type="module">
+      import '../dist/index.js'
+
+      const fields = { sessionId: 'sessionId', prompt: 'question', options: 'options' }
+      const output = document.getElementById('log')
+      const log = (label, detail) => {
+        output.textContent = `${label} ${JSON.stringify(detail ?? {})}\n${output.textContent}`.slice(0, 2000)
+      }
+
+      const math = document.getElementById('math')
+      math.fields = fields
+      math.transport = {
+        async create() {
+          return { sessionId: 'math-demo', question: '۷ + ۵ = ?' }
+        },
+        async verify({ code }) {
+          const ok = code.trim() === '12' || code.trim() === '۱۲'
+          return { success: ok, message: ok ? undefined : 'پاسخ نادرست است' }
+        },
+      }
+
+      const tokens = ['a', 'b', 'c', 'd', 'e', 'f']
+      const image = document.getElementById('image')
+      image.fields = fields
+      image.transport = {
+        async create() {
+          return { sessionId: 'image-demo', question: 'حروف b و d را انتخاب کنید', options: tokens }
+        },
+        imageUrl(_sessionId, token) {
+          const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#1f2937"/><text x="50" y="64" font-size="44" text-anchor="middle" fill="#e5e7eb">${token}</text></svg>`
+          return `data:image/svg+xml,${encodeURIComponent(svg)}`
+        },
+        async verify({ selectedOptionTokens }) {
+          const ok = [...selectedOptionTokens].sort().join(',') === 'b,d'
+          return { success: ok, message: ok ? undefined : 'انتخاب نادرست است' }
+        },
+      }
+
+      for (const element of [math, image]) {
+        element.addEventListener('captcha-solved', (event) => log('captcha-solved', event.detail))
+        element.addEventListener('captcha-error', (event) => log('captcha-error', event.detail))
+      }
+    </script>
+  </body>
+</html>
