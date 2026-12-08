@@ -1,0 +1,259 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(12px);
+  background: rgba(7, 10, 18, 0.78);
+  border-bottom: 1px solid var(--border);
+}
+
+.headerInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 64px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 700;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  font-size: 0.95rem;
+  color: #04122b;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  border-radius: 9px;
+}
+
+.nav {
+  display: none;
+  gap: 1.4rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.nav a:hover {
+  color: var(--text);
+}
+
+.headerActions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.hero {
+  padding-block: 4.5rem 3.5rem;
+  background:
+    radial-gradient(60% 60% at 80% 0%, rgba(79, 140, 255, 0.18), transparent 70%),
+    radial-gradient(50% 50% at 10% 10%, rgba(34, 211, 238, 0.12), transparent 70%);
+}
+
+.heroGrid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.heroTitle {
+  margin-block: 1rem 0.9rem;
+  font-size: clamp(1.9rem, 5vw, 3rem);
+}
+
+.heroTitle em {
+  font-style: normal;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.heroLead {
+  max-width: 46ch;
+  color: var(--muted);
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-block: 1.6rem 1.2rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.chip {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.heroCard {
+  position: relative;
+}
+
+.heroCardLabel {
+  margin-block-end: 0.6rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.section {
+  padding-block: 3.5rem;
+}
+
+.sectionHead {
+  margin-block-end: 1.6rem;
+}
+
+.sectionHead h2 {
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+}
+
+.sectionHead p {
+  margin-block-start: 0.4rem;
+  color: var(--muted);
+}
+
+.grid3 {
+  display: grid;
+  gap: 1rem;
+}
+
+.feature h3 {
+  margin-block: 0.7rem 0.35rem;
+  font-size: 1rem;
+}
+
+.feature p {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.featureIcon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  font-size: 1rem;
+  background: rgba(79, 140, 255, 0.12);
+  border: 1px solid rgba(79, 140, 255, 0.3);
+  border-radius: 10px;
+}
+
+.steps {
+  display: grid;
+  gap: 1rem;
+  counter-reset: step;
+}
+
+.step {
+  position: relative;
+  padding-inline-start: 3rem;
+}
+
+.stepNumber {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  font-weight: 700;
+  color: var(--brand-2);
+  background: rgba(34, 211, 238, 0.1);
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  border-radius: 50%;
+}
+
+.step h3 {
+  font-size: 0.98rem;
+}
+
+.step p {
+  font-size: 0.87rem;
+  color: var(--muted);
+}
+
+.twoCol {
+  display: grid;
+  gap: 1rem;
+}
+
+.codeHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block-end: 0.55rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.cta {
+  margin-block: 3rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  background:
+    radial-gradient(70% 90% at 50% 0%, rgba(79, 140, 255, 0.16), transparent 70%),
+    var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.cta p {
+  margin-block: 0.5rem 1.3rem;
+  color: var(--muted);
+}
+
+.footer {
+  padding-block: 2rem;
+  margin-block-start: 2rem;
+  font-size: 0.84rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+.footerInner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: space-between;
+}
+
+@media (min-width: 760px) {
+  .nav {
+    display: flex;
+  }
+
+  .heroGrid {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+
+  .grid3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .twoCol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
